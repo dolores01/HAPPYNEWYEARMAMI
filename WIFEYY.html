@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy New Year, Love!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for Romantic Script & Serif Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-burgundy: #4a070c;
+      --bg-deep: #2a0206;
+      --gold-light: #fae094;
+      --gold-mid: #e0b354;
+      --gold-dark: #a67c2e;
+      --cream: #fcf3e3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Lora', serif;
+      background: radial-gradient(circle at 50% 35%, #5c0a12 0%, var(--bg-burgundy) 55%, var(--bg-deep) 100%);
+      color: var(--cream);
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-script {
+      font-family: 'Dancing Script', cursive;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .text-gold {
+      color: var(--gold-light);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #fff1c2 0%, #e6be63 45%, #b88a2e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Page View Transitions */
+    .view-section {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(18px) scale(0.98);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .view-section.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* Year Flip Animation (2026 -> 2027) */
+    .year-digit-wrapper {
+      position: relative;
+      display: inline-block;
+      width: 0.72em;
+      height: 1.15em;
+      vertical-align: top;
+    }
+
+    .digit-6, .digit-7 {
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      transition: transform 1.2s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 1.1s ease;
+    }
+
+    .digit-6 {
+      top: -0.05em;
+      opacity: 1;
+    }
+
+    .digit-7 {
+      top: 0.75em;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    .year-btn.transitioned .digit-6 {
+      top: -0.58em;
+      transform: scale(0.72);
+      opacity: 0.9;
+    }
+
+    .year-btn.transitioned .digit-7 {
+      top: -0.05em;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Hover / Pulse for clickable cards */
+    .gift-card {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.35s ease;
+      cursor: pointer;
+    }
+
+    .gift-card:hover {
+      transform: translateY(-10px) scale(1.06);
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.45));
+    }
+
+    .gift-card:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+
+    /* Gentle Floating Animation */
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .animate-float {
+      animation: floatSoft 3.8s ease-in-out infinite;
+    }
+
+    .animate-float-delayed {
+      animation: floatSoft 4.2s ease-in-out 0.8s infinite;
+    }
+
+    /* Spinning Vinyl Record */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .vinyl-spin {
+      animation: spinVinyl 7s linear infinite;
+    }
+
+    .vinyl-paused {
+      animation-play-state: paused;
+    }
+
+    /* Subtle Pulse for Prompt */
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
+    .animate-soft-pulse {
+      animation: softPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Paper Letter Styling */
+    .parchment {
+      background: linear-gradient(180deg, #fffaf0 0%, #f7ebcf 100%);
+      color: #461217;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(212, 175, 55, 0.35);
+    }
+
+    /* Gold Back Button */
+    .btn-back {
+      background: linear-gradient(135deg, #f9e3a1 0%, #dfb253 100%);
+      color: #4a070c;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-back:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Custom Scrollbar for Letter */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(74, 7, 12, 0.08);
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(166, 124, 46, 0.55);
+      border-radius: 999px;
+    }
+
+    /* Background Canvas for Sparkles & Fireworks */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top Gold Bokeh Confetti */
+    .top-confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 76px;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Sparkles & Soft Fireworks Canvas -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Decorative Top Gold Confetti Garland -->
+  <div class="top-confetti" aria-hidden="true">
+    <svg viewBox="0 0 1200 100" preserveAspectRatio="xMidYMin slice" class="w-full h-full opacity-90">
+      <g fill="#f0c869">
+        <circle cx="40" cy="14" r="7" opacity="0.85"/><circle cx="95" cy="28" r="5" opacity="0.7"/>
+        <circle cx="150" cy="12" r="8" opacity="0.9"/><circle cx="215" cy="24" r="6" opacity="0.75"/>
+        <circle cx="275" cy="18" r="9" opacity="0.8"/><circle cx="330" cy="36" r="5" opacity="0.65"/>
+        <circle cx="395" cy="16" r="7" opacity="0.9"/><circle cx="460" cy="28" r="8" opacity="0.7"/>
+        <circle cx="525" cy="12" r="6" opacity="0.85"/><circle cx="590" cy="26" r="9" opacity="0.75"/>
+        <circle cx="655" cy="14" r="7" opacity="0.9"/><circle cx="720" cy="32" r="6" opacity="0.7"/>
+        <circle cx="785" cy="16" r="8" opacity="0.85"/><circle cx="850" cy="28" r="5" opacity="0.75"/>
+        <circle cx="915" cy="12" r="9" opacity="0.8"/><circle cx="980" cy="24" r="6" opacity="0.9"/>
+        <circle cx="1045" cy="16" r="8" opacity="0.7"/><circle cx="1115" cy="30" r="7" opacity="0.85"/>
+        <circle cx="1170" cy="14" r="6" opacity="0.8"/>
+        <!-- Secondary lighter dots -->
+        <circle cx="70" cy="40" r="4" fill="#fae6ad" opacity="0.7"/>
+        <circle cx="180" cy="44" r="5" fill="#fae6ad" opacity="0.6"/>
+        <circle cx="430" cy="42" r="4" fill="#fae6ad" opacity="0.65"/>
+        <circle cx="620" cy="46" r="5" fill="#fae6ad" opacity="0.55"/>
+        <circle cx="885" cy="42" r="4" fill="#fae6ad" opacity="0.65"/>
+        <circle cx="1080" cy="46" r="5" fill="#fae6ad" opacity="0.6"/>
+      </g>
+      <!-- Hanging Gold Baubles on Left & Right -->
+      <g stroke="#e0b354" stroke-width="1.5" opacity="0.85">
+        <line x1="60" y1="0" x2="60" y2="55"/>
+        <circle cx="60" cy="60" r="8" fill="#d9aa4c" stroke="none"/>
+        <line x1="120" y1="0" x2="120" y2="80"/>
+        <circle cx="120" cy="86" r="10" fill="#f0c869" stroke="none"/>
+        <line x1="1080" y1="0" x2="1080" y2="75"/>
+        <circle cx="1080" cy="82" r="10" fill="#f0c869" stroke="none"/>
+        <line x1="1140" y1="0" x2="1140" y2="52"/>
+        <circle cx="1140" cy="58" r="8" fill="#d9aa4c" stroke="none"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Main Interactive Stage -->
+  <main class="relative w-full min-h-screen overflow-hidden">
+
+    <!-- ==================== VIEW 1: COVER (2026 -> 2027) ==================== -->
+    <section id="view-cover" class="view-section active text-center">
+      <div class="max-w-xl w-full flex flex-col items-center justify-center px-4">
+        <h1 class="font-script text-5xl sm:text-6xl md:text-7xl text-gold drop-shadow-lg mb-8 leading-tight">
+          happy new year, love!
+        </h1>
+
+        <button
+          id="yearOpenBtn"
+          type="button"
+          class="year-btn group relative font-display text-6xl sm:text-7xl md:text-8xl font-bold gold-gradient-text tracking-wider cursor-pointer focus:outline-none select-none my-4 px-6 py-4 rounded-2xl transition-transform duration-300 hover:scale-105"
+          aria-label="Tap the number to open"
+        >
+          <span>202</span><span class="year-digit-wrapper"><span class="digit-6">6</span><span class="digit-7">7</span></span>
+        </button>
+
+        <p class="mt-4 text-sm sm:text-base italic tracking-wide text-[#f5dec0] animate-soft-pulse">
+          Tap the number to open!
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MENU ("For you") ==================== -->
+    <section id="view-menu" class="view-section text-center">
+      <div class="max-w-4xl w-full flex flex-col items-center justify-center px-4 py-12">
+        <h2 class="font-script text-5xl sm:text-6xl text-gold drop-shadow-md mb-12">
+          For you
+        </h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 w-full max-w-3xl items-center justify-items-center">
+
+          <!-- Card 1: Letter -->
+          <button type="button" onclick="navigateTo('view-letter')" class="gift-card flex flex-col items-center gap-4 focus:outline-none">
+            <div class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center animate-float">
+              <svg viewBox="0 0 160 120" class="w-full h-full drop-shadow-xl">
+                <!-- Envelope Body -->
+                <rect x="8" y="14" width="144" height="92" rx="10" fill="#f7e9cf" stroke="#d4af37" stroke-width="2"/>
+                <!-- Bottom Flap -->
+                <path d="M12 102 L80 56 L148 102" fill="#efe0c2" stroke="#d8c39b" stroke-width="1.5"/>
+                <!-- Top Flap -->
+                <path d="M10 18 L80 68 L150 18" fill="#fbf3e3" stroke="#d4af37" stroke-width="1.5"/>
+                <!-- Wax Seal -->
+                <circle cx="80" cy="66" r="14" fill="#9c1a24" stroke="#d4af37" stroke-width="1.5"/>
+                <!-- Heart on Seal -->
+                <path d="M80 73 C80 73 72 67.5 72 63.5 C72 60.8 74.5 59.5 76.8 60.5 C78.2 61.1 79.3 62.2 80 63.5 C80.7 62.2 81.8 61.1 83.2 60.5 C85.5 59.5 88 60.8 88 63.5 C88 67.5 80 73 80 73 Z" fill="#f5d98c"/>
+              </svg>
+            </div>
+            <span class="font-display text-lg sm:text-xl tracking-wide text-cream">Letter</span>
+          </button>
+
+          <!-- Card 2: Flower -->
+          <button type="button" onclick="navigateTo('view-flower')" class="gift-card flex flex-col items-center gap-4 focus:outline-none">
+            <div class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center animate-float-delayed">
+              <svg viewBox="0 0 160 160" class="w-full h-full drop-shadow-xl">
+                <!-- Wrapping Paper Back -->
+                <path d="M40 76 L80 146 L120 76 Q80 54 40 76 Z" fill="#e9cfb4"/>
+                <!-- Leaves -->
+                <ellipse cx="48" cy="58" rx="14" ry="8" transform="rotate(-35 48 58)" fill="#5c7c4f"/>
+                <ellipse cx="112" cy="58" rx="14" ry="8" transform="rotate(35 112 58)" fill="#5c7c4f"/>
+                <ellipse cx="80" cy="40" rx="12" ry="8" fill="#6b8e5a"/>
+                <!-- Blush Roses -->
+                <circle cx="62" cy="56" r="18" fill="#f2a6b3"/>
+                <circle cx="62" cy="56" r="10" fill="#e07a8d"/>
+                <circle cx="98" cy="56" r="18" fill="#f7c1c9"/>
+                <circle cx="98" cy="56" r="10" fill="#e68a9a"/>
+                <circle cx="80" cy="44" r="19" fill="#fae1e6"/>
+                <circle cx="80" cy="44" r="10" fill="#eba0af"/>
+                <circle cx="80" cy="68" r="18" fill="#eba0af"/>
+                <circle cx="80" cy="68" r="9" fill="#d46c80"/>
+                <!-- Front Wrap -->
+                <path d="M44 82 L80 148 L116 82 L80 96 Z" fill="#f5e3cc" stroke="#d9b796" stroke-width="1.5"/>
+                <!-- Satin Ribbon -->
+                <path d="M64 114 Q80 120 96 114 L94 122 Q80 128 66 122 Z" fill="#b52333"/>
+                <path d="M78 120 L68 138 M82 120 L92 138" stroke="#b52333" stroke-width="4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="font-display text-lg sm:text-xl tracking-wide text-cream">Flower</span>
+          </button>
+
+          <!-- Card 3: A song for you -->
+          <button type="button" onclick="navigateTo('view-song')" class="gift-card flex flex-col items-center gap-4 focus:outline-none">
+            <div class="w-32 h-32 sm:w-36 sm:h-36 flex items-center justify-center animate-float">
+              <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-xl vinyl-spin">
+                <circle cx="70" cy="70" r="62" fill="#181818" stroke="#333" stroke-width="2"/>
+                <circle cx="70" cy="70" r="50" fill="none" stroke="#2c2c2c" stroke-width="1.5"/>
+                <circle cx="70" cy="70" r="39" fill="none" stroke="#282828" stroke-width="1.5"/>
+                <circle cx="70" cy="70" r="28" fill="none" stroke="#2c2c2c" stroke-width="1"/>
+                <!-- Gloss reflection -->
+                <path d="M22 50 A52 52 0 0 1 55 20" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8" stroke-linecap="round"/>
+                <!-- Center Label -->
+                <circle cx="70" cy="70" r="21" fill="#c0222f"/>
+                <circle cx="70" cy="70" r="4" fill="#181818"/>
+                <!-- Music Note -->
+                <path d="M71 58 V73 C71 75.5 68.8 77.5 66 77.5 C63.2 77.5 61 75.5 61 73 C61 70.5 63.2 68.5 66 68.5 C67.2 68.5 68.2 68.8 69 69.4 V60 L79 57 V69 C79 71.5 76.8 73.5 74 73.5 C71.2 73.5 69 71.5 69 69 C69 66.5 71.2 64.5 74 64.5 C75.2 64.5 76.2 64.8 77 65.4 V59.5 Z" fill="#fff3dc" transform="scale(0.65) translate(38, 36)"/>
+              </svg>
+            </div>
+            <span class="font-display text-lg sm:text-xl tracking-wide text-cream">A song for you</span>
+          </button>
+
+        </div>
+
+        <button type="button" onclick="navigateTo('view-cover')" class="mt-14 text-xs uppercase tracking-widest text-[#e6c88a] hover:text-white transition-colors">
+          ← Replay Intro
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: LETTER ==================== -->
+    <section id="view-letter" class="view-section">
+      <div class="max-w-3xl w-full relative my-auto py-12 px-2 sm:px-4">
+        <div class="parchment rounded-2xl p-6 sm:p-10 relative">
+          <!-- Decorative Gold Bow Ribbon Corner -->
+          <div class="absolute -top-5 -right-4 w-14 h-14 sm:w-16 sm:h-16 pointer-events-none">
+            <svg viewBox="0 0 80 80" class="w-full h-full drop-shadow-md">
+              <path d="M40 40 C16 14 6 38 40 44" fill="#a81d2a"/>
+              <path d="M40 40 C64 14 74 38 40 44" fill="#c92433"/>
+              <path d="M36 44 L24 72 L34 65 L40 72" fill="#9c1a24"/>
+              <path d="M44 44 L56 72 L46 65 L40 72" fill="#b81f2c"/>
+              <circle cx="40" cy="41" r="7" fill="#d9aa4c"/>
+            </svg>
+          </div>
+
+          <h3 class="font-script text-3xl sm:text-4xl text-[#7a111a] mb-5">
+            happy new year, love! ♥
+          </h3>
+
+          <div class="custom-scroll max-h-[52vh] overflow-y-auto pr-3 space-y-4 text-sm sm:text-base leading-relaxed">
+            <p>
+              You are one of the greatest blessings in my life, and I will always be grateful for someone like you. Thank you for loving me, understanding me, being patient with me, and staying by my side through everything. I hope you know how much you mean to me and how lucky I am to have you.
+            </p>
+            <p>
+              Even though we may not always be together every single day, please know that nothing will ever change how much I love you. I wish I could celebrate every moment with you, hug you tightly, and keep making more beautiful memories together.
+            </p>
+            <p>
+              My only wish for this new year is for you to be happy, healthy, and safe. May we continue to grow together, support each other's dreams, and fill 2027 with laughter, warmth, and quiet moments we will treasure forever.
+            </p>
+            <p>
+              Thank you for being you, my love. I hope you never forget that you are loved, appreciated, and cherished more than words can say.
+            </p>
+            <p class="pt-2 font-semibold text-[#7a111a]">
+              I love you so much, and I will always choose you. Happy New Year, baby! ♥
+            </p>
+          </div>
+
+          <div class="mt-7 flex justify-end">
+            <button type="button" onclick="navigateTo('view-menu')" class="btn-back rounded-full px-6 py-2 text-xs sm:text-sm">
+              BACK ◀
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: FLOWER ==================== -->
+    <section id="view-flower" class="view-section">
+      <div class="max-w-4xl w-full flex flex-col md:flex-row items-center justify-center gap-8 sm:gap-12 px-4 py-12">
+
+        <!-- Bouquet Column -->
+        <div class="flex flex-col items-center">
+          <div class="w-56 h-56 sm:w-72 sm:h-72 animate-float">
+            <svg viewBox="0 0 220 220" class="w-full h-full drop-shadow-2xl">
+              <!-- Back Wrap -->
+              <path d="M52 104 L110 202 L168 104 Q110 72 52 104 Z" fill="#ebd0b5"/>
+              <!-- Foliage -->
+              <ellipse cx="62" cy="84" rx="22" ry="12" transform="rotate(-38 62 84)" fill="#587b4a"/>
+              <ellipse cx="158" cy="84" rx="22" ry="12" transform="rotate(38 158 84)" fill="#587b4a"/>
+              <ellipse cx="110" cy="52" rx="18" ry="11" fill="#6d945c"/>
+              <ellipse cx="80" cy="60" rx="16" ry="10" transform="rotate(-20 80 60)" fill="#749e62"/>
+              <ellipse cx="140" cy="60" rx="16" ry="10" transform="rotate(20 140 60)" fill="#749e62"/>
+              <!-- Roses Cluster -->
+              <circle cx="80" cy="82" r="24" fill="#f2a6b3"/>
+              <circle cx="80" cy="82" r="13" fill="#df7a8c"/>
+              <circle cx="140" cy="82" r="24" fill="#f7c1c9"/>
+              <circle cx="140" cy="82" r="13" fill="#e68a9a"/>
+              <circle cx="110" cy="64" r="25" fill="#fae2e6"/>
+              <circle cx="110" cy="64" r="13" fill="#eb9faf"/>
+              <circle cx="94" cy="100" r="22" fill="#f4b3be"/>
+              <circle cx="94" cy="100" r="11" fill="#d96e81"/>
+              <circle cx="126" cy="98" r="23" fill="#f8cfd6"/>
+              <circle cx="126" cy="98" r="11" fill="#e28092"/>
+              <circle cx="110" cy="86" r="20" fill="#fcecf0"/>
+              <circle cx="110" cy="86" r="10" fill="#eb94a5"/>
+              <!-- Front Wrap -->
+              <path d="M58 112 L110 206 L162 112 L110 132 Z" fill="#f7e6d1" stroke="#d9b796" stroke-width="2"/>
+              <!-- Ribbon Bow -->
+              <path d="M88 156 Q110 166 132 156 L128 168 Q110 176 92 168 Z" fill="#b52333"/>
+              <path d="M106 164 L92 192 M114 164 L128 192" stroke="#b52333" stroke-width="5.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="font-script text-3xl sm:text-4xl text-gold mt-3">
+            Flowers for you
+          </p>
+        </div>
+
+        <!-- Note Column -->
+        <div class="max-w-md w-full flex flex-col items-start">
+          <div class="parchment rounded-2xl p-6 sm:p-8 w-full">
+            <h3 class="font-display font-bold text-lg sm:text-xl text-[#7a111a] mb-3">
+              flowers for you, my love! 🌷
+            </h3>
+            <p class="text-sm sm:text-base leading-relaxed text-[#461217]">
+              A little reminder that you are loved, appreciated, and cherished. Just like these flowers, may your days always be filled with beauty, happiness, and warmth. You deserve all the lovely things in this world.
+            </p>
+            <p class="mt-4 font-semibold text-[#7a111a]">
+              I love you, love! ♥
+            </p>
+          </div>
+
+          <button type="button" onclick="navigateTo('view-menu')" class="btn-back rounded-full px-6 py-2 text-xs sm:text-sm mt-6 self-end md:self-start">
+            BACK ◀
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 5: SONG ("Dulo Ng Pahina") ==================== -->
+    <section id="view-song" class="view-section">
+      <div class="max-w-4xl w-full flex flex-col items-center px-4 py-12">
+
+        <h2 class="font-script text-4xl sm:text-5xl md:text-6xl text-gold text-center mb-8">
+          Song dedicated for you
+        </h2>
+
+        <!-- Vinyl + YouTube Embed Container -->
+        <div class="relative w-full max-w-2xl flex flex-col sm:flex-row items-center justify-center mb-8">
+          <!-- Spinning Vinyl Behind Player -->
+          <div class="hidden sm:block w-48 h-48 -mr-20 z-0 flex-shrink-0">
+            <svg id="songVinyl" viewBox="0 0 180 180" class="w-full h-full drop-shadow-2xl vinyl-spin">
+              <circle cx="90" cy="90" r="82" fill="#141414" stroke="#333" stroke-width="2"/>
+              <circle cx="90" cy="90" r="68" fill="none" stroke="#2c2c2c" stroke-width="1.5"/>
+              <circle cx="90" cy="90" r="54" fill="none" stroke="#272727" stroke-width="1.5"/>
+              <circle cx="90" cy="90" r="40" fill="none" stroke="#2d2d2d" stroke-width="1"/>
+              <path d="M28 65 A66 66 0 0 1 70 25" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="90" cy="90" r="28" fill="#b81d2a"/>
+              <circle cx="90" cy="90" r="5" fill="#141414"/>
+            </svg>
+          </div>
+
+          <!-- Responsive YouTube Embed Box -->
+          <div class="relative z-10 w-full max-w-md aspect-video rounded-xl overflow-hidden shadow-2xl border-2 border-[#d4af37]/60 bg-black">
+            <iframe
+              id="ytPlayer"
+              class="w-full h-full"
+              src="https://www.youtube.com/embed/abD4HognTFs?rel=0"
+              title="Wilbert Ross - Dulo Ng Pahina (Official Lyric Video)"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+
+        <!-- Track Label & Direct Fallback Link -->
+        <div class="text-center mb-5">
+          <p class="font-display text-lg text-gold">
+            Dulo Ng Pahina — Wilbert Ross
+          </p>
+          <a
+            href="https://www.youtube.com/watch?v=abD4HognTFs"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-block mt-1 text-xs underline text-[#f3dfb8] hover:text-white transition-colors"
+          >
+            Open on YouTube if player doesn't load ↗
+          </a>
+        </div>
+
+        <!-- Dedication Note -->
+        <div class="parchment rounded-2xl p-5 sm:p-6 max-w-xl w-full text-center text-sm sm:text-base leading-relaxed">
+          <p>
+            No matter where life takes us, I hope every chapter always leads me back to you. Out of all the pages I could write and all the moments I could live, it's always you that I want beside me — my favorite destination, my love, and the person I want to spend my forever with.
+          </p>
+        </div>
+
+        <button type="button" onclick="navigateTo('view-menu')" class="btn-back rounded-full px-7 py-2.5 text-xs sm:text-sm mt-7">
+          BACK ◀
+        </button>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * Navigation helper to smoothly transition between SPA views.
+     */
+    function navigateTo(viewId) {
+      const sections = document.querySelectorAll('.view-section');
+      sections.forEach(sec => {
+        if (sec.id === viewId) {
+          sec.classList.add('active');
+        } else {
+          sec.classList.remove('active');
+        }
+      });
+    }
+
+    /**
+     * Landing page interaction: triggers the 2026 -> 2027 animation
+     * and smoothly opens the "For you" menu.
+     */
+    const yearOpenBtn = document.getElementById('yearOpenBtn');
+    let opening = false;
+
+    yearOpenBtn.addEventListener('click', () => {
+      if (opening) return;
+      opening = true;
+      yearOpenBtn.classList.add('transitioned');
+      setTimeout(() => {
+        navigateTo('view-menu');
+        opening = false;
+      }, 1100);
+    });
+
+    /**
+     * Auto-play the subtle 2026 -> 2027 flip once on page load
+     * so it mirrors the video effect immediately.
+     */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        yearOpenBtn.classList.add('transitioned');
+      }, 650);
+    });
+
+    /**
+     * Background Gold Sparkles Canvas
+     * Creates subtle floating golden dust and gentle twinkling stars.
+     */
+    (function initSparkles() {
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+
+      function createParticles() {
+        const count = Math.min(55, Math.floor((window.innerWidth * window.innerHeight) / 22000));
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.2 + 0.6,
+            speedY: Math.random() * 0.25 + 0.08,
+            alpha: Math.random() * 0.65 + 0.2,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        const t = Date.now() * 0.002;
+        for (const p of particles) {
+          p.y -= p.speedY;
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          const twinkle = 0.55 + 0.45 * Math.sin(t + p.phase);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(250, 224, 148, ${p.alpha * twinkle})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+
+      resize();
+      createParticles();
+      draw();
+    })();
+  </script>
+</body>
+</html>
